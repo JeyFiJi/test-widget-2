@@ -1,299 +1,243 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ru">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Запрос коммерческого предложения</title>
-    
-    <!-- Стили виджета (реальный URL) -->
-    <link rel="stylesheet" href="https://bpmsoft-oc-widget1.cloudbpm.ru/3.2/widget.css">
-    
-    <style>
- * {
-            box-sizing: border-box
-        }
-
-        body {
-            margin: 0;
-            background: #fff;
-            color: #18232e;
-            font-family: Arial, Helvetica, sans-serif
-        }
-
-        main {
-            max-width: 1600px;
-            margin: auto;
-            padding: 38px 2%;
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 6.4%;
-            align-items: start
-        }
-
-        .eyebrow {
-            color: #b77a3e;
-            font-size: 15px;
-            font-weight: 800;
-            letter-spacing: 3px;
-            margin: 4px 0 22px
-        }
-
-        h1 {
-            font-size: clamp(36px, 3.5vw, 54px);
-            line-height: 1.12;
-            letter-spacing: -1px;
-            margin: 0 0 26px;
-            font-weight: 900
-        }
-
-        h1 span {
-            color: #bf854d
-        }
-
-        .intro {
-            font-size: 21px;
-            line-height: 1.65;
-            color: #777e80;
-            margin: 0 0 24px
-        }
-
-        .contact {
-            border-top: 1px solid #e4e6e8;
-            padding: 25px 0
-        }
-
-        .contact small {
-            display: block;
-            color: #777e80;
-            font-size: 16px;
-            font-weight: bold;
-            margin-bottom: 13px
-        }
-
-        .contact a {
-            font-size: 25px;
-            font-weight: 800;
-            color: inherit;
-            text-decoration: none
-        }
-
-        .panel {
-            background: #f0f1f4;
-            padding: 46px 6.5% 58px
-        }
-
-        label.field {
-            display: block;
-            font-weight: 700;
-            font-size: 16px;
-            margin-bottom: 12px
-        }
-
-        input:not([type=checkbox]),
-        select,
-        textarea {
-            width: 100%;
-            border: 1px solid #d9dce0;
-            background: white;
-            border-radius: 2px;
-            padding: 17px;
-            font: 18px Arial;
-            color: #25313a;
-            min-height: 57px;
-            outline-color: #b7793a
-        }
-
-        textarea {
-            height: 142px;
-            resize: vertical
-        }
-
-        .group {
-            margin-bottom: 23px
-        }
-
-        .consent {
-            display: flex;
-            align-items: flex-start;
-            gap: 13px;
-            color: #747a80;
-            font-size: 15px;
-            line-height: 1.5;
-            margin: 27px 0
-        }
-
-        .consent input {
-            margin: 4px 3px;
-            accent-color: #b7793a;
-            flex-shrink: 0
-        }
-
-        .consent a {
-            color: #a56d3c
-        }
-
-        button {
-            width: 100%;
-            border: 0;
-            border-radius: 2px;
-            background: #b87937;
-            color: white;
-            padding: 22px;
-            font-size: 21px;
-            cursor: pointer
-        }
-
-        button:hover {
-            background: #a3692f
-        }
-
-        button:focus-visible,
-        a:focus-visible {
-            outline: 2px solid #18232e;
-            outline-offset: 3px
-        }
-
-        .note {
-            font-size: 14px;
-            color: #85898e;
-            margin: 17px 0 0
-        }
-
-        dialog {
-            max-width: 560px;
-            width: 90%;
-            border: 1px solid #ddd;
-            padding: 25px;
-            line-height: 1.5
-        }
-
-        dialog button {
-            padding: 12px;
-            margin-top: 15px
-        }
-
-        #status {
-            font-size: 14px;
-            line-height: 1.5;
-            color: #555
-        }
-
-        @media(max-width:800px) {
-            main {
-                grid-template-columns: 1fr;
-                gap: 24px;
-                padding: 24px 16px
-            }
-
-            .panel {
-                padding: 26px 20px
-            }
-
-            .intro {
-                font-size: 18px
-            }
-
-            .eyebrow {
-                font-size: 12px;
-                letter-spacing: 2px
-            }
-
-            h1 {
-                font-size: 38px
-            }
-
-            .contact a {
-                font-size: 22px
-            }
-        }
-
-        /* ========== МЕНЯЙТЕ ЦВЕТА ЗДЕСЬ ========== */
-        
-        /* Цвет шапки виджета */
-        #bpmsoftoccchat-container .bpmsoftoccchat-conversation-body-profile {
-            background: #b87937 !important;
-        }
-
-        /* Цвет фона всего чата */
-        div#bpmsoftoccchat-main-feed {
-            background-color: #f5f5f5 !important;
-        }
-
-        /* Цвет сообщений */
-        .bpmsoftoccchat-comment {
-            background: #ffffff !important;
-        }
-
-        /* Цвет кнопки открытия виджета */
-        .bpmsoftoccchat-widget-startbutton {
-            background: #b87937 !important;
-        }
-
-        /* Цвет кнопки отправки */
-        .bpmsoftoccchat-send-button {
-            background: #b87937 !important;
-        }
-
-        /* Цвет текста в сообщениях */
-        .bpmsoftoccchat-comment p {
-            color: #333333 !important;
-        }
-    </style>
-</head>
-<body>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Оставьте обращение</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
+<script type="text/javascript" src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=V9d21T6TXoqiCeXtw_fjAU08cBy2opkSlggyEswaUpQ25y6AOV7rnfPEe8RJS2DAVjbAg92KtqYmjhKw6qmF8U1GHdrTwbI4JiwVjSmI9by6Ta4ZOfiojIPzCRfDVoGTA9_usy3LejaYyvdHEbGiBnpZOQeF8-XgBcb0gsuncIAsraOqXtMQHIEK03tsI4iMIMtouM2V7YX5Wlb5sJ3P7xQsayLTaxQbNVLK63ftWAIzmnKjVKEDJiZzV9HZlQPHmmiO969O2uccTWq3jaE-1yyH5_U9omnUuSR-zWTlqkqQx8Fc5eYQOBVqD38MUsCx" charset="UTF-8"></script><link rel="stylesheet" crossorigin="anonymous" href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMGZjM2M4MjEwOWJiMDMwZjQyYzQ3OTczZSZmbj1pbmRleC5odG1sJmNkPWF0dGFjaG1lbnQmdHM9NDk5MzA1JnA9ZnMmY2lkPTEmc2lnPWZiZWIzMTUxOGI0NzkyYjAzZjU5YjQzNWY4ZDk2ZjY0OTY1N2RiZjVhMmJlZmZmM2RiNTM2ZjlmOGViZTQ5MjMmdj0w"/><style>
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;min-height:100dvh;background:#323232;color:#292b2f;display:grid;place-items:center;padding:16px;font:500 1rem/1.45 Montserrat,Arial,sans-serif}
+main,dialog{background:white;border:0;border-radius:52px;padding:40px;width:min(895px,100%);position:relative;color:inherit;min-width:0}
+body{grid-template-columns:100%}
+h1{font-size:clamp(2rem,5.25vw,3rem);line-height:1.2;margin:0 36px 36px 0}
+button,input,textarea{font:inherit;color:inherit}
+button,a,input[type=checkbox]{cursor:pointer}
+button{border:none;background:none}
+.close{position:absolute;top:21px;right:21px;width:44px;height:44px;color:#81848a}
+.close:after,.close:before{content:"";position:absolute;top:21px;left:7px;width:30px;height:3px;background:currentColor;transform:rotate(45deg)}
+.close:after{transform:rotate(-45deg)}
+.close:hover{color:#222}
+.fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:38px 30px;margin-bottom:44px}
+.field{position:relative;font-size:1.25rem}
+.wide{grid-column:1/-1}
+.product input{padding-right:48px}
+.choices{position:absolute;top:calc(100% + 5px);left:0;right:0;z-index:5;max-height:min(310px,40vh);overflow:auto;background:white;border:1px solid #bcbcbc;box-shadow:0 10px 24px #172e4a24;border-radius:14px;padding:6px;font-size:1rem}
+.choices [role=option],.group,.empty{padding:9px 12px;border-radius:8px;overflow-wrap:anywhere}
+.choices [role=option]{cursor:pointer}
+.choices [aria-selected=true],.choices [role=option]:hover{background:#e5efff}
+.group{font-size:.875rem;font-weight:700;color:#315b90;background:#f4f7fc}
+.product input:focus{border-color:#386eb2}
+.product:after{content:"";position:absolute;right:22px;top:calc(50% - 8px);width:10px;height:10px;border:solid #747987;border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
+.field input,.field textarea{display:block;width:100%;height:68px;padding:21px 18px 4px;background:white;border:1px solid #bcbcbc;border-radius:14px;outline:none}
+textarea{height:135px;padding-top:26px;resize:vertical;min-height:110px}
+.field span{position:absolute;top:18px;left:18px;color:#80838e;font-weight:700;pointer-events:none;transition:.15s}
+.field [required]+span:before{content:"*";color:#cf463c;margin-right:4px}
+.field :focus{border-color:#386eb2;box-shadow:0 0 0 2px #386eb21a}
+.field :is(:focus,:not(:placeholder-shown))+span{font-size:.875rem;top:3px}
+.check{display:flex;align-items:center;gap:14px;font-size:.9375rem;cursor:pointer}
+.check+.check{margin-top:38px}
+a{color:#165589;text-underline-offset:2px}
+input[type=checkbox]{appearance:none;width:30px;height:30px;border:1px solid #15527c;border-radius:7px;margin:0;flex:none;display:grid;place-items:center}
+input:checked{background:#356eaf}
+input:checked:after{content:"";width:7px;height:14px;border:solid white;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg)}
+form.attempt :invalid{border-color:#c93934}
+.primary{border-radius:15px;height:58px;background:#769cd7;color:white;font-size:1.25rem;font-weight:600;transition:background .15s;padding:0 28px}
+form .primary{margin-top:30px;width:100%}
+.primary:hover,.primary:focus-visible,form:valid .primary{background:#366db6}
+dialog{max-width:530px;border-radius:28px}
+dialog::backdrop{background:#16191fa8}
+h2{margin:0 0 14px}
+p{margin:0 0 24px}
+@media(max-width:680px){
+body{padding:10px}
+main,dialog{padding:30px 20px 24px;border-radius:26px}
+.close{top:12px;right:9px;scale:.76}
+h1{font-size:clamp(1.5rem,6.6vw,2rem);margin-bottom:26px}
+.fields{grid-template-columns:100%;gap:18px;margin-bottom:26px}
+.field{font-size:1rem}
+.field input{height:58px}
+.field span{top:17px}
+.check{font-size:.875rem;gap:12px}
+.check+.check{margin-top:20px}
+input[type=checkbox]{width:26px;height:26px}
+}
+</style>
+<button class="primary" id="reopen" hidden>Оставить обращение</button>
 <main>
-        <section>
-            <p class="eyebrow">ЗАПРОС КОММЕРЧЕСКОГО ПРЕДЛОЖЕНИЯ</p>
-            <h1>Расскажите <span>о вашей задаче</span></h1>
-            <p class="intro">Для расчёта перевозки укажите маршрут и груз. Для подбора оборудования и запчастей —
-                модель, характеристики, артикул или техническое задание.</p>
-            <div class="contact"><small>Телефон</small><a href="tel:+79627367491">+7 962 736-74-91</a></div>
-            <div class="contact"><small>Почта</small><a href="mailto:atp@atp14.com">atp@atp14.com</a></div>
-        </section>
-        <section class="panel">
-            <form id="request">
-                <div class="group"><label class="field" for="topic">Тема запроса</label><select id="topic" name="topic">
-                        <option>Перевозка груза</option>
-                        <option>Техника и оборудование</option>
-                        <option>Запасные части</option>
-                        <option>Масла и материалы</option>
-                        <option>Другое</option>
-                    </select>
-                </div>
-                <div class="group"><label class="field" for="person">Контактное лицо *</label><input id="person"
-                        name="person" placeholder="Ваше имя" autocomplete="name" required></div>
-                <div class="group"><label class="field" for="contact">Телефон или почта *</label><input id="contact"
-                        name="contact" placeholder="Как с вами связаться" required></div>
-                <div class="group"><label class="field" for="details">Что необходимо?</label><textarea id="details"
-                        name="details"
-                        placeholder="Маршрут и груз, артикул или модель техники, требуемое количество"></textarea></div>
-                <label class="consent"><input type="checkbox" required><span>Согласен(на) на обработку персональных
-                        данных в соответствии с <a href="#policy" id="policyLink">политикой обработки
-                            данных</a>.</span></label><button type="submit">Отправить запрос &nbsp; ↗</button>
-                <p class="note">Цены, сроки и наличие уточняются при подготовке предложения.</p>
-                <p id="status" role="status" hidden></p>
-            </form>
-        </section>
-    </main>
-    <dialog id="policy">
-        <h2>Политика обработки данных</h2>
-        <p>Демонстрационная страница. Перед публикацией необходимо разместить действующую политику обработки
-            персональных данных организации.</p>
-        <form method="dialog"><button>Закрыть</button></form>
-    </dialog>
+<button class="close" aria-label="Закрыть форму"></button>
+<h1>Оставьте обращение</h1>
+<form name="landingForm" method="post">
+<div class="fields">
+<label class="field wide"><input id="fullName" required placeholder=" " autocomplete="name" pattern=".*\S.*"><span>ФИО физ. лица</span></label>
+<label class="field wide"><input name="organization" id="company" placeholder=" " autocomplete="organization"><span>Наименование юр. лица</span></label>
+<label class="field"><input type="tel" id="mobilePhone" required placeholder=" " autocomplete="tel" pattern="(?=(?:\D*\d){7,15}\D*$)\+?[0-9\s\(\)\-]+" title="Введите номер телефона от 7 до 15 цифр"><span>Номер телефона</span></label>
+<label class="field"><input type="email" id="email" required placeholder=" " autocomplete="email"><span>Email</span></label>
+<div class="field wide product">
+<label><input name="product" role="combobox" aria-controls="products" aria-expanded="false" aria-autocomplete="list" required placeholder=" " autocomplete="off"><span>Продукт</span></label>
+<div class="choices" id="products" role="listbox" aria-label="Продукты" hidden></div>
+</div>
+<label class="field wide"><textarea id="message" required placeholder=" "></textarea><span>Сообщение</span></label>
+</div>
+<label class="check"><input type="checkbox" required><span>Даю <a href="#consent">согласие</a> на обработку персональных данных</span></label>
+<label class="check"><input type="checkbox" required><span>Я согласен <a href="#policy">с политикой обработки персональных данных.</a></span></label>
+<textarea hidden id="commentary"></textarea>
+<button type="submit" class="primary">Отправить</button>
+</form>
+</main>
+<dialog aria-labelledby="heading"><h2 id="heading"></h2><p></p><button class="primary">Вернуться к форме</button></dialog>
+<script defer src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
+<script defer src="https://files.cloudbpm.ru/Delivery/js/track-cookies.js"></script>
+<script defer src="https://files.cloudbpm.ru/Delivery/js/create-object.js"></script>
+<script>
+(()=>{
+const $=s=>document.querySelector(s), form=$('form'), modal=$('dialog');
+function show(title,description){
+ $('h2').textContent=title;
+ $('p').textContent=description;
+ modal.showModal();
+}
+$('dialog button').onclick=()=>modal.close();
+$('.close').onclick=()=>{$('main').hidden=true;$('#reopen').hidden=false;$('#reopen').focus()};
+$('#reopen').onclick=()=>{$('main').hidden=false;$('#reopen').hidden=true;$('input').focus()};
+const info={
+ '#consent':['Согласие на обработку данных','Я даю согласие на обработку указанных в форме данных для рассмотрения обращения и связи со мной по телефону или электронной почте.'],
+ '#policy':['Обработка персональных данных','При отправке формы ФИО, телефон, email, наименование юридического лица (если указано), продукт и текст обращения передаются в BPMSoft. Для работы формы подключены внешние скрипты, которые могут использовать файлы cookie.']
+};
+document.querySelectorAll('a').forEach(a=>a.onclick=e=>{e.preventDefault();show(...info[a.hash])});
+const catalog=[
+ ['Клиентам · Здоровье','Лечение критических заболеваний','Страхование от укуса клеща'],
+ ['Клиентам · Накопления','Гарантированный доход','Мое будущее','Гарантированный доход ПРОМО'],
+ ['Клиентам · Спорт','Спортивное страхование детей','Страхование спортсменов'],
+ ['Клиентам · Благополучие','Финансовая поддержка при критическом заболевании','Медико-социальный уход и реабилитация','Психологические консультации'],
+ ['Бизнесу · НСиБ','Страхование сотрудников от несчастных случаев и болезней'],
+ ['Бизнесу · Пенсия','Программа пенсионного коллективного страхования'],
+ ['Бизнесу · Заболевания','Лечение критических заболеваний сотрудников']
+];
+const product=$('[name=product]'),list=$('#products'),names=catalog.flatMap(g=>g.slice(1));
+const norm=s=>s.trim().toLowerCase().replaceAll('ё','е');
+let options=[],active=-1;
+function validate(){
+ const match=names.find(n=>norm(n)===norm(product.value));
+ product.setCustomValidity(!product.value||match?'':'Выберите продукт из списка');
+ return match;
+}
+function closeList(){
+ list.hidden=true;
+ product.setAttribute('aria-expanded','false');
+ product.removeAttribute('aria-activedescendant');
+ active=-1;
+}
+function choose(name){
+ product.value=name;
+ validate();
+ closeList();
+ product.scrollLeft=0;
+}
+function render(query=''){
+ list.replaceChildren();
+ options=[];active=-1;
+ product.removeAttribute('aria-activedescendant');
+ for(const [category,...items] of catalog){
+  const found=items.filter(n=>norm(query).split(/\s+/).every(w=>norm(category+' '+n).includes(w)));
+  if(!found.length)continue;
+  const group=document.createElement('div');
+  group.setAttribute('role','group');group.setAttribute('aria-label',category);
+  const title=document.createElement('div');
+  title.className='group';title.textContent=category;group.append(title);
+  for(const name of found){
+   const row=document.createElement('div');
+   row.id='item-'+options.length;row.textContent=name;row.setAttribute('role','option');
+   row.setAttribute('aria-selected',name===product.value);
+   row.onclick=()=>choose(name);options.push(row);group.append(row);
+  }
+  list.append(group);
+ }
+ if(!options.length)list.innerHTML='<div class="empty" role="status">Ничего не найдено. Измените запрос.</div>';
+ list.hidden=false;list.scrollTop=0;product.setAttribute('aria-expanded','true');
+}
+list.onmousedown=e=>e.preventDefault();
+product.onfocus=()=>{render(validate()?'':product.value);product.select()};
+product.onclick=()=>{if(list.hidden)render()};
+product.oninput=()=>{validate();render(product.value)};
+product.onblur=()=>{const match=validate();if(match)product.value=match;closeList()};
+product.onkeydown=e=>{
+ if(e.key==='Escape'){closeList();return}
+ if(e.key==='Enter'&&!list.hidden){
+  e.preventDefault();
+  if(active>=0||options.length===1)choose(options[Math.max(0,active)].textContent);
+  else if(validate())closeList();
+  else product.reportValidity();
+  return;
+ }
+ if(!['ArrowDown','ArrowUp'].includes(e.key))return;
+ e.preventDefault();if(list.hidden)render();
+ if(!options.length)return;
+ active=e.key==='ArrowDown'?(active+1)%options.length:(active<=0?options.length:active)-1;
+ options.forEach((row,i)=>row.setAttribute('aria-selected',i===active));
+ product.setAttribute('aria-activedescendant',options[active].id);
+ options[active].scrollIntoView({block:'nearest'});
+};
 
-    <!-- Контейнер виджета -->
-    <div id="bpmsoftocc-chat"></div>
-
-    <script> 
-        window.bpmsoftoccconfig = {};
-        window.bpmsoftoccconfig.channelId = '40e6a9e2-9e42-4039-b3a7-c0f36a2d6c17';
-        window.bpmsoftoccconfig.connectorUrl = 'https://bpmsoft-oc-connector1.cloudbpm.ru';
-    </script>
-    
-    <script src="https://bpmsoft-oc-widget1.cloudbpm.ru/3.2/widget.js" async></script>
-    <script src="https://bpmsoft-oc-widget1.cloudbpm.ru/3.2/chunk-vendors.js" async></script>
-
-</body>
+const config={
+ fields:{
+  Name:'#fullName',Email:'#email',MobilePhone:'#mobilePhone',
+  Company:'#company',Commentary:'#commentary'
+ },
+ contactFields:{FullName:'#fullName',Phone:'#mobilePhone',Email:'#email'},
+ customFields:{},
+ landingId:'11554540-b3d4-47a0-83da-f1a9ca6edab3',
+ serviceUrl:'https://26121512352468-0000000-bpmsoft-fn.cloudbpm.ru/ServiceModel/GeneratedObjectWebFormService.svc/SaveWebFormObjectData',
+ redirectUrl:'https://lifeingos.ru/'
+};
+const send=$('form button'),message=$('#message');
+let ready=false,busy=false,timer;
+function initLanding(){
+ if(!window.jQuery||!window.landing?.initLanding||!window.landing?.createObjectFromLanding)return;
+ try{
+  window.landing.initLanding(config);
+  if(!message.value)message.value=$('#commentary').value;
+  ready=true;
+ }catch{ready=false}
+}
+function resetButton(){
+ clearTimeout(timer);
+ busy=false;send.disabled=false;send.textContent='Отправить';
+}
+function unconfirmed(){
+ if(!busy)return;
+ resetButton();
+ show('Отправка не подтверждена','Не удалось получить подтверждение от BPMSoft. Данные остались в форме. Перед повторной отправкой проверьте, поступило ли обращение.');
+}
+document.addEventListener('DOMContentLoaded',()=>{
+ if(!window.jQuery)return;
+ window.jQuery(document).ready(initLanding);
+ window.jQuery(document).ajaxError((event,xhr,settings)=>{
+  if(settings.url.split('?')[0]===config.serviceUrl)unconfirmed();
+ });
+});
+window.addEventListener('pageshow',e=>{if(e.persisted)resetButton()});
+form.addEventListener('invalid',()=>form.classList.add('attempt'),true);
+function checkMessage(){message.setCustomValidity(message.value.trim()?'':'Введите сообщение')}
+message.oninput=checkMessage;
+form.onsubmit=e=>{
+ e.preventDefault();
+ if(busy)return;
+ const selected=validate();
+ checkMessage();
+ if(!form.reportValidity()||!selected)return;
+ if(!ready){
+  show('Сервис отправки недоступен','Не удалось загрузить форму BPMSoft. Проверьте подключение к интернету и обновите страницу, предварительно скопировав сообщение.');
+  return;
+ }
+ $('#commentary').value='Продукт: '+selected+'\n\n'+message.value.trim();
+ busy=true;send.disabled=true;send.textContent='Отправляем…';
+ timer=setTimeout(unconfirmed,45000);
+ try{
+  const request=window.landing.createObjectFromLanding(config);
+  if(request===false)unconfirmed();
+  else if(request?.then)request.then(undefined,unconfirmed);
+ }catch{unconfirmed()}
+};
+})();
+</script>
 </html>
