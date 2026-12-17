@@ -3,12 +3,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Оставьте обращение</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
-<script type="text/javascript"
-    src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=9YhOzLrzwnjhmzqk7buBDegjykNrp5q5yuXaaVCLv-BQO8FvMKa0ImDYkULKuZfrBU2ezDjy74ulqrse6cs1NJcrUouoTlpA2JlAWVigbrX2Ba0YQVozhoTeT-IYaJO5Ul_P-Fk_c4trj3QfHI2Qk4Mx_gQV4mzu_EcjLc6jMbKnlvOBrCKZNZfX0PWdtpl8ynV70KN_TmDJ467PeGuPl-tPSycXmJX0L19vH4kg2qNrBSoH4Xu-fSpKQwYWCC49u25-o9_UPjPX6gYN7R43HGEuTJMOOHQc3Ba7cUE35gAq4TJrS73Tfta0OXd6qtg3"
-    charset="UTF-8"></script>
-<link rel="stylesheet" crossorigin="anonymous"
-    href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMDhiMzQ4MWY0OWUwZTMwOTQ4YmEyNzE3NiZmbj1pbmRleC5odG1sJmNkPWF0dGFjaG1lbnQmdHM9NDk5MzA1JnA9ZnMmY2lkPTEmc2lnPTZhYzk1MzZlN2JkZTJlYmM5YjQ2NWJkYjkzMDljYjQ4MGY4N2E5MGY3OGY3OGUyNWEyODFkZDcwMmJkZWU1Y2Imdj0w" />
 <style>
     * {
         box-sizing: border-box
@@ -393,132 +387,58 @@
     <h2 id="heading"></h2>
     <p></p><button class="primary">Вернуться к форме</button>
 </dialog>
+
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/1.11.2/jquery.min.js"></script>
 <script src="https://files.cloudbpm.ru/Delivery/js/track-cookies.js"></script>
 <script src="https://files.cloudbpm.ru/Delivery/js/create-object.js"></script>
 <script>
-    (() => {
-        const $ = s => document.querySelector(s), form = $('form'), modal = $('dialog');
-        function show(title, description) {
-            $('h2').textContent = title;
-            $('p').textContent = description;
-            modal.showModal();
-        }
-        $('dialog button').onclick = () => modal.close();
-        $('.close').onclick = () => { $('main').hidden = true; $('#reopen').hidden = false; $('#reopen').focus() };
-        $('#reopen').onclick = () => { $('main').hidden = false; $('#reopen').hidden = true; $('input').focus() };
-        const info = {
-            '#consent': ['Согласие на обработку данных', 'Я даю согласие на обработку указанных в форме данных для рассмотрения обращения и связи со мной по телефону или электронной почте.'],
-            '#policy': ['Обработка персональных данных', 'При отправке формы ФИО, телефон, email, наименование юридического лица (если указано), продукт и текст обращения передаются в BPMSoft. Для работы формы подключены внешние скрипты, которые могут использовать файлы cookie.']
-        };
-        document.querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); show(...info[a.hash]) });
-        const catalog = [
-            ['Клиентам · Здоровье', 'Лечение критических заболеваний', 'Страхование от укуса клеща'],
-            ['Клиентам · Накопления', 'Гарантированный доход', 'Мое будущее', 'Гарантированный доход ПРОМО'],
-            ['Клиентам · Спорт', 'Спортивное страхование детей', 'Страхование спортсменов'],
-            ['Клиентам · Благополучие', 'Финансовая поддержка при критическом заболевании', 'Медико-социальный уход и реабилитация', 'Психологические консультации'],
-            ['Бизнесу · НСиБ', 'Страхование сотрудников от несчастных случаев и болезней'],
-            ['Бизнесу · Пенсия', 'Программа пенсионного коллективного страхования'],
-            ['Бизнесу · Заболевания', 'Лечение критических заболеваний сотрудников']
-        ];
-        const product = $('[name=product]'), list = $('#products'), names = catalog.flatMap(g => g.slice(1));
-        const norm = s => s.trim().toLowerCase().replaceAll('ё', 'е');
-        let options = [], active = -1;
-        function validate() {
-            const match = names.find(n => norm(n) === norm(product.value));
-            product.setCustomValidity(!product.value || match ? '' : 'Выберите продукт из списка');
-            return match;
-        }
-        function closeList() {
-            list.hidden = true;
-            product.setAttribute('aria-expanded', 'false');
-            product.removeAttribute('aria-activedescendant');
-            active = -1;
-        }
-        function choose(name) {
-            product.value = name;
-            validate();
-            closeList();
-            product.scrollLeft = 0;
-        }
-        function render(query = '') {
-            list.replaceChildren();
-            options = []; active = -1;
-            product.removeAttribute('aria-activedescendant');
-            for (const [category, ...items] of catalog) {
-                const found = items.filter(n => norm(query).split(/\s+/).every(w => norm(category + ' ' + n).includes(w)));
-                if (!found.length) continue;
-                const group = document.createElement('div');
-                group.setAttribute('role', 'group'); group.setAttribute('aria-label', category);
-                const title = document.createElement('div');
-                title.className = 'group'; title.textContent = category; group.append(title);
-                for (const name of found) {
-                    const row = document.createElement('div');
-                    row.id = 'item-' + options.length; row.textContent = name; row.setAttribute('role', 'option');
-                    row.setAttribute('aria-selected', name === product.value);
-                    row.onclick = () => choose(name); options.push(row); group.append(row);
-                }
-                list.append(group);
-            }
-            if (!options.length) list.innerHTML = '<div class="empty" role="status">Ничего не найдено. Измените запрос.</div>';
-            list.hidden = false; list.scrollTop = 0; product.setAttribute('aria-expanded', 'true');
-        }
-        list.onmousedown = e => e.preventDefault();
-        product.onfocus = () => { render(validate() ? '' : product.value); product.select() };
-        product.onclick = () => { if (list.hidden) render() };
-        product.oninput = () => { validate(); render(product.value) };
-        product.onblur = () => { const match = validate(); if (match) product.value = match; closeList() };
-        product.onkeydown = e => {
-            if (e.key === 'Escape') { closeList(); return }
-            if (e.key === 'Enter' && !list.hidden) {
-                e.preventDefault();
-                if (active >= 0 || options.length === 1) choose(options[Math.max(0, active)].textContent);
-                else if (validate()) closeList();
-                else product.reportValidity();
-                return;
-            }
-            if (!['ArrowDown', 'ArrowUp'].includes(e.key)) return;
-            e.preventDefault(); if (list.hidden) render();
-            if (!options.length) return;
-            active = e.key === 'ArrowDown' ? (active + 1) % options.length : (active <= 0 ? options.length : active) - 1;
-            options.forEach((row, i) => row.setAttribute('aria-selected', i === active));
-            product.setAttribute('aria-activedescendant', options[active].id);
-            options[active].scrollIntoView({ block: 'nearest' });
-        };
 
-        const config = {
-            fields: {
-                Name: '#fullName', Email: '#email', MobilePhone: '#mobilePhone',
-                Company: '#company', Commentary: '#commentary'
-            },
-            contactFields: { FullName: '#fullName', Phone: '#mobilePhone', Email: '#email' },
-            customFields: {},
-            landingId: '11554540-b3d4-47a0-83da-f1a9ca6edab3',
-            serviceUrl: 'https://26121512352468-0000000-bpmsoft-fn.cloudbpm.ru/ServiceModel/GeneratedObjectWebFormService.svc/SaveWebFormObjectData',
-            redirectUrl: 'https://lifeingos.ru/'
-        };
-        const message = $('#message');
-        form.addEventListener('invalid', () => form.classList.add('attempt'), true);
-        message.oninput = () => message.setCustomValidity(message.value.trim() ? '' : 'Введите сообщение');
-
-        function initLanding() {
-            landing.initLanding(config);
-            if (!message.value) message.value = $('#commentary').value;
-        }
-        if (window.jQuery && window.landing?.initLanding) jQuery(document).ready(initLanding);
-
-        window.createObject = function createObject() {
-            const selected = validate();
-            message.oninput();
-            if (!form.reportValidity() || !selected) return;
-            $('#commentary').value = 'Продукт: ' + selected + '\n\n' + message.value.trim();
-            try {
-                landing.createObjectFromLanding(config);
-            } catch {
-                show('Ошибка отправки', 'Проверьте подключение к интернету и попробуйте ещё раз.');
-            }
-        };
-    })();
+/**
+* Замените выражение в кавычках "css-selector" в коде ниже значением селектора элемента на Вашей лендинговой странице.
+* Вы можете использовать #id или любой другой CSS селектор, который будет точно определять поле ввода на Вашей лендинговой странице.
+* Пример: "Email": "#MyEmailField".
+* Если Ваша лендинговая страница не содержит одного или нескольких полей из приведенных ниже – оставьте строку без изменений или удалите полностью.
+*/
+var config = {
+    fields: {
+        "Name": "#fullName", // Имя посетителя, заполнившего форму
+        "Email": "#email", // Email посетителя
+        "Zip": "css-selector", // Почтовый индекс посетителя
+        "MobilePhone": "#mobilePhone", // Телефон посетителя
+        "Company": "#company", // Название компании
+        "Industry": "css-selector", // Отрасль компании
+        "FullJobTitle": "css-selector", // Должность посетителя
+        "UseEmail": "css-selector", // Логическое значение «да» - согласие посетителя получать email рассылки
+        "City": "css-selector", // Город
+        "Country": "css-selector", // Страна
+        "Commentary": "#message", // Примечание
+        "BPMProduct": "css-selector" // Продукт
+    },
+    contactFields: {
+        "FullName": "#fullName", // Name of a contact
+        "Phone": "#mobilePhone", // Contact's mobile phone
+        "Email": "#email" // Contact's email
+    },
+    customFields: {},
+    landingId: "11554540-b3d4-47a0-83da-f1a9ca6edab3",
+    serviceUrl: "https://26121512352468-0000000-bpmsoft-fn.cloudbpm.ru/ServiceModel/GeneratedObjectWebFormService.svc/SaveWebFormObjectData",
+    redirectUrl: "https://lifeingos.ru/"
+};
+/**
+* Функция ниже создает объект из введенных данных.
+* Привяжите вызов этой функции к событию "onSubmit" формы или любому другому элементу события.
+* Пример: <form class="mainForm" name="landingForm" onSubmit="createObject(); return false">
+*/
+function createObject() {
+    landing.createObjectFromLanding(config);
+}
+/**
+* Функция ниже инициализирует лендинг из параметров URL.
+*/
+function initLanding() {
+    landing.initLanding(config);
+}
+jQuery(document).ready(initLanding);
 </script>
 
 </html>
