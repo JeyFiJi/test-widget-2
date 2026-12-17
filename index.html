@@ -279,22 +279,12 @@
         */
         var config = {
             fields: {
-                "Contact": "#Name", // ФИО контакта, который создает заказ
-                "Account": "#Account", // Название контрагента, который создает заказ
-                "ContactNumber": "#Phone", // Мобильный телефон контакта
-                "ReceiverName": "#Name", // ФИО получателя заказа
-                "Description": "#Message", // Комментарий
-                "DeliveryType": "#ReceiptMethodName", // Способ доставки заказа
-                "PaymentType": "css-selector", // Способ оплаты заказа
-                "DeliveryAddress": "#DeliveryAddress", // Адрес доставки заказа
-                "DueDate": "#DeliveryDate", // Желаемая дата доставки (в системе - плановая дата выполнения)
-                "UsrProduct1": "#ProductName",
-                "UsrProduct2": "#Product2Name",
-                "UsrProduct3": "#Product3Name",
-                "UsrProduct4": "#Product4Name",
-                "UsrProduct5": "#Product5Name"
-
-
+                "Name": "#Name", // Имя посетителя, заполнившего форму
+                "Email": "#Email", // Email посетителя
+                "MobilePhone": "#Phone", // Телефон посетителя
+                "Company": "#Account", // Название компании
+                "Commentary": "#Message", // Примечание
+                "BPMProduct": "#ProductName" // Продукт
             },
             contactFields: {
                 "FullName": "#Name", // Name of a contact
