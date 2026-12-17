@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Оставьте обращение</title>
+    <link rel="stylesheet" href="https://bpmsoft-oc-widget1.cloudbpm.ru/3.2/widget.css">
     <style>
         * {
             box-sizing: border-box;
@@ -217,6 +218,7 @@
 
 <body>
     <main class="container">
+        <div id="bpmsoftocc-chat"></div>
 <form class="land-form" onSubmit="createObject(); return false">
             <button class="close" type="button" aria-label="Закрыть"
                 onclick="this.closest('form').hidden=true">×</button>
@@ -336,5 +338,13 @@
         }
         jQuery(document).ready(initLanding);
     </script>
+
+<script> 
+    window.bpmsoftoccconfig = {};
+    window.bpmsoftoccconfig.channelId = '9446b5c9-21d4-4faa-b402-2ab1447fa65c';
+    window.bpmsoftoccconfig.connectorUrl = 'https://bpmsoft-oc-connector1.cloudbpm.ru';
+</script>
+<script src="https://bpmsoft-oc-widget1.cloudbpm.ru/3.2/widget.js" async></script>
+<script src="https://bpmsoft-oc-widget1.cloudbpm.ru/3.2/chunk-vendors.js" async></script>
 
 </html>
