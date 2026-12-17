@@ -221,29 +221,42 @@
             <button class="close" type="button" aria-label="Закрыть"
                 onclick="this.closest('form').hidden=true">×</button>
             <h1>Оставьте обращение</h1>
-            <div class="fields">
-                <div class="field"><input id="Name" type="text" placeholder=" " required><label
-                        for="Name"><span>*</span> ФИО физ. лица</label></div>
-                <div class="field"><input id="Account" type="text" placeholder=" "><label for="Account">Наименование юр.
-                        лица</label></div>
-                <div class="field"><input id="Phone" type="tel" placeholder=" " required><label
-                        for="Phone"><span>*</span> Номер телефона</label></div>
-                <div class="field"><input id="Email" type="email" placeholder=" " required><label
-                        for="Email"><span>*</span> Email</label></div>
                 <div class="field select-field"><select id="ProductName" required>
                         <option value="" disabled selected hidden></option>
-                        <option value="Серверная стойка APC NetShelter Electric Optimum">Серверная стойка APC NetShelter
-                            Electric Optimum</option>
-                        <option value="Процессор Intel Core i9-14900K OEM">Процессор Intel Core i9-14900K OEM</option>
-                        <option value="Материнская плата Gigabyte AM4 AMD B550 B550M DS3H">Материнская плата Gigabyte
-                            AM4 AMD B550 B550M DS3H</option>
-                        <option value="Видеокарта ASUS GTX750TI-2GD5">Видеокарта ASUS GTX750TI-2GD5</option>
-                        <option value="Антивирус Доктор Веб Dr.Web Desktop Security Suite">Антивирус Доктор Веб Dr.Web
-                            Desktop Security Suite</option>
-                    </select><label for="ProductName"><span>*</span> Продукт</label></div>
-                <div class="field"><textarea id="Message" placeholder=" " required></textarea><label
-                        for="Message"><span>*</span> Сообщение</label></div>
-            </div>
+                        <optgroup label="Клиентам — Здоровье">
+                            <option value="Лечение критических заболеваний">Лечение критических заболеваний</option>
+                            <option value="Страхование от укуса клеща">Страхование от укуса клеща</option>
+                        </optgroup>
+                        <optgroup label="Клиентам — Накопления">
+                            <option value="Гарантированный доход">Гарантированный доход</option>
+                            <option value="Мое будущее">Мое будущее</option>
+                            <option value="Гарантированный доход ПРОМО">Гарантированный доход ПРОМО</option>
+                        </optgroup>
+                        <optgroup label="Клиентам — Спорт">
+                            <option value="Спортивное страхование детей">Спортивное страхование детей</option>
+                            <option value="Страхование спортсменов">Страхование спортсменов</option>
+                        </optgroup>
+                        <optgroup label="Клиентам — Благополучие">
+                            <option value="Финансовая поддержка при критическом заболевании">Финансовая поддержка при
+                                критическом заболевании</option>
+                            <option value="Медико-социальный уход и реабилитация">Медико-социальный уход и реабилитация
+                            </option>
+                            <option value="Психологические консультации">Психологические консультации</option>
+                        </optgroup>
+                        <optgroup label="Бизнесу — НСиБ">
+                            <option value="Страхование сотрудников от несчастных случаев и болезней">Страхование
+                                сотрудников от несчастных случаев и болезней</option>
+                        </optgroup>
+                        <optgroup label="Бизнесу — Пенсия">
+                            <option value="Программа пенсионного коллективного страхования">Программа пенсионного
+                                коллективного страхования</option>
+                        </optgroup>
+                        <optgroup label="Бизнесу — Заболевания">
+                            <option value="Лечение критических заболеваний сотрудников">Лечение критических заболеваний
+                                сотрудников</option>
+                        </optgroup>
+                    </select><label for="ProductName"><span>*</span> Продукт</label>
+                </div>
             <!-- Скрытые поля сохранены для совместимости с исходной конфигурацией отправки. -->
             <div hidden>
                 <input id="ReceiptMethodName" value="">
