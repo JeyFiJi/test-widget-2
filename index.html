@@ -2,13 +2,13 @@
 <html lang="ru">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Оставьте заявку</title>
+<title>Оставьте обращение</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap">
 <script type="text/javascript"
-    src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=DaZik1LmRHNDaNY5SA-8HcFIwzfVDLyxKBObiqMvW_XmLSznZObASduM1aK-wTb9bP79nIbQ5XdXLwGWvZWgexJ5W_PTcBtWm_RIZzHsTXGcsI23hqcePIQZVgi1HIGze2Wb2AorEEh2dXYRWwK8ilQJ-UIft-SM8AA-HbgnSuAj9C4T6NbzrkfYpY_GRqEfVTNTEXzwfVLHRM2qmqxFqDD1hC0LgSa10K9acShpCvzIwBoFos66HOHg5u_aKHthiiwu2JpQH1iNGrw2YdpervpG1eMBt3mQiI4d9AltleNW1UU6u_irhcUBUi0XycHT"
+    src="https://ff.kis.v2.scr.kaspersky-labs.com/FD126C42-EBFA-4E12-B309-BB3FDD723AC1/main.js?attr=9YhOzLrzwnjhmzqk7buBDegjykNrp5q5yuXaaVCLv-BQO8FvMKa0ImDYkULKuZfrBU2ezDjy74ulqrse6cs1NJcrUouoTlpA2JlAWVigbrX2Ba0YQVozhoTeT-IYaJO5Ul_P-Fk_c4trj3QfHI2Qk4Mx_gQV4mzu_EcjLc6jMbKnlvOBrCKZNZfX0PWdtpl8ynV70KN_TmDJ467PeGuPl-tPSycXmJX0L19vH4kg2qNrBSoH4Xu-fSpKQwYWCC49u25-o9_UPjPX6gYN7R43HGEuTJMOOHQc3Ba7cUE35gAq4TJrS73Tfta0OXd6qtg3"
     charset="UTF-8"></script>
 <link rel="stylesheet" crossorigin="anonymous"
-    href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMGI3ZTA4MWY0ODhmOGI3YTFhYWNlNWRiYiZmbj1pbmRleC5odG1sJmNkPWF0dGFjaG1lbnQmdHM9NDk5MzA1JnA9ZnMmY2lkPTEmc2lnPTNmZDYwZTEwMDE0ZWRlYjU4Mjk3YzgxOGMxODM0Yjc2Njk3YzcwMjQwOGEwZTBkYjEwYmU0MmVmMDAwZDBhMzQmdj0w" />
+    href="https://ff.kis.v2.scr.kaspersky-labs.com/E3E8934C-235A-4B0E-825A-35A08381A191/abn/main.css?attr=aHR0cHM6Ly9jaGF0Z3B0LmNvbS9iYWNrZW5kLWFwaS9lc3R1YXJ5L2NvbnRlbnQ_aWQ9ZmlsZV8wMDAwMDAwMDhiMzQ4MWY0OWUwZTMwOTQ4YmEyNzE3NiZmbj1pbmRleC5odG1sJmNkPWF0dGFjaG1lbnQmdHM9NDk5MzA1JnA9ZnMmY2lkPTEmc2lnPTZhYzk1MzZlN2JkZTJlYmM5YjQ2NWJkYjkzMDljYjQ4MGY4N2E5MGY3OGY3OGUyNWEyODFkZDcwMmJkZWU1Y2Imdj0w" />
 <style>
     * {
         box-sizing: border-box
@@ -357,11 +357,11 @@
         }
     }
 </style>
-<button class="primary" id="reopen" hidden>Оставить заявку</button>
+<button class="primary" id="reopen" hidden>Оставить обращение</button>
 <main>
     <button class="close" aria-label="Закрыть форму"></button>
-    <h1>Оставьте заявку</h1>
-    <form name="landingForm" method="post">
+    <h1>Оставьте обращение</h1>
+    <form name="landingForm" method="post" onsubmit="createObject(); return false">
         <div class="fields">
             <label class="field wide"><input id="fullName" required placeholder=" " autocomplete="name"
                     pattern=".*\S.*"><span>ФИО физ. лица</span></label>
@@ -408,8 +408,8 @@
         $('.close').onclick = () => { $('main').hidden = true; $('#reopen').hidden = false; $('#reopen').focus() };
         $('#reopen').onclick = () => { $('main').hidden = false; $('#reopen').hidden = true; $('input').focus() };
         const info = {
-            '#consent': ['Согласие на обработку данных', 'Я даю согласие на обработку указанных в форме данных для рассмотрения заявки и связи со мной по телефону или электронной почте.'],
-            '#policy': ['Обработка персональных данных', 'При отправке формы ФИО, телефон, email, наименование юридического лица (если указано), продукт и текст заявки передаются в BPMSoft. Для работы формы подключены внешние скрипты, которые могут использовать файлы cookie.']
+            '#consent': ['Согласие на обработку данных', 'Я даю согласие на обработку указанных в форме данных для рассмотрения обращения и связи со мной по телефону или электронной почте.'],
+            '#policy': ['Обработка персональных данных', 'При отправке формы ФИО, телефон, email, наименование юридического лица (если указано), продукт и текст обращения передаются в BPMSoft. Для работы формы подключены внешние скрипты, которые могут использовать файлы cookie.']
         };
         document.querySelectorAll('a').forEach(a => a.onclick = e => { e.preventDefault(); show(...info[a.hash]) });
         const catalog = [
@@ -501,21 +501,19 @@
         form.addEventListener('invalid', () => form.classList.add('attempt'), true);
         message.oninput = () => message.setCustomValidity(message.value.trim() ? '' : 'Введите сообщение');
 
-        if (window.jQuery && window.landing?.initLanding) {
-            window.jQuery(document).ready(() => {
-                window.landing.initLanding(config);
-                if (!message.value) message.value = $('#commentary').value;
-            });
+        function initLanding() {
+            landing.initLanding(config);
+            if (!message.value) message.value = $('#commentary').value;
         }
+        if (window.jQuery && window.landing?.initLanding) jQuery(document).ready(initLanding);
 
-        form.onsubmit = event => {
-            event.preventDefault();
+        window.createObject = function createObject() {
             const selected = validate();
             message.oninput();
             if (!form.reportValidity() || !selected) return;
             $('#commentary').value = 'Продукт: ' + selected + '\n\n' + message.value.trim();
             try {
-                window.landing.createObjectFromLanding(config);
+                landing.createObjectFromLanding(config);
             } catch {
                 show('Ошибка отправки', 'Проверьте подключение к интернету и попробуйте ещё раз.');
             }
