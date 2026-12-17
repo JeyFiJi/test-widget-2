@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Запрос коммерческого предложения</title>
+    
+    <!-- Стили виджета (реальный URL) -->
+    <link rel="stylesheet" href="https://bpmsoft-oc-widget1.cloudbpm.ru/3.2/widget.css">
+    
+    <style>
+ * {
+            box-sizing: border-box
+        }
+
+        body {
+            margin: 0;
+            background: #fff;
+            color: #18232e;
+            font-family: Arial, Helvetica, sans-serif
+        }
+
+        main {
+            max-width: 1600px;
+            margin: auto;
+            padding: 38px 2%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6.4%;
+            align-items: start
+        }
+
+        .eyebrow {
+            color: #b77a3e;
+            font-size: 15px;
+            font-weight: 800;
+            letter-spacing: 3px;
+            margin: 4px 0 22px
+        }
+
+        h1 {
+            font-size: clamp(36px, 3.5vw, 54px);
+            line-height: 1.12;
+            letter-spacing: -1px;
+            margin: 0 0 26px;
+            font-weight: 900
+        }
+
+        h1 span {
+            color: #bf854d
+        }
+
+        .intro {
+            font-size: 21px;
+            line-height: 1.65;
+            color: #777e80;
+            margin: 0 0 24px
+        }
+
+        .contact {
+            border-top: 1px solid #e4e6e8;
+            padding: 25px 0
+        }
+
+        .contact small {
+            display: block;
+            color: #777e80;
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 13px
+        }
+
+        .contact a {
+            font-size: 25px;
+            font-weight: 800;
+            color: inherit;
+            text-decoration: none
+        }
+
+        .panel {
+            background: #f0f1f4;
+            padding: 46px 6.5% 58px
+        }
+
+        label.field {
+            display: block;
+            font-weight: 700;
+            font-size: 16px;
+            margin-bottom: 12px
+        }
+
+        input:not([type=checkbox]),
+        select,
+        textarea {
+            width: 100%;
+            border: 1px solid #d9dce0;
+            background: white;
+            border-radius: 2px;
+            padding: 17px;
+            font: 18px Arial;
+            color: #25313a;
+            min-height: 57px;
+            outline-color: #b7793a
+        }
+
+        textarea {
+            height: 142px;
+            resize: vertical
+        }
+
+        .group {
+            margin-bottom: 23px
+        }
+
+        .consent {
+            display: flex;
+            align-items: flex-start;
+            gap: 13px;
+            color: #747a80;
+            font-size: 15px;
+            line-height: 1.5;
+            margin: 27px 0
+        }
+
+        .consent input {
+            margin: 4px 3px;
+            accent-color: #b7793a;
+            flex-shrink: 0
+        }
+
+        .consent a {
+            color: #a56d3c
+        }
+
+        button {
+            width: 100%;
+            border: 0;
+            border-radius: 2px;
+            background: #b87937;
+            color: white;
+            padding: 22px;
+            font-size: 21px;
+            cursor: pointer
+        }
+
+        button:hover {
+            background: #a3692f
+        }
+
+        button:focus-visible,
+        a:focus-visible {
+            outline: 2px solid #18232e;
+            outline-offset: 3px
+        }
+
+        .note {
+            font-size: 14px;
+            color: #85898e;
+            margin: 17px 0 0
+        }
+
+        dialog {
+            max-width: 560px;
+            width: 90%;
+            border: 1px solid #ddd;
+            padding: 25px;
+            line-height: 1.5
+        }
+
+        dialog button {
+            padding: 12px;
+            margin-top: 15px
+        }
+
+        #status {
+            font-size: 14px;
+            line-height: 1.5;
+            color: #555
+        }
+
+        @media(max-width:800px) {
+            main {
+                grid-template-columns: 1fr;
+                gap: 24px;
+                padding: 24px 16px
+            }
+
+            .panel {
+                padding: 26px 20px
+            }
+
+            .intro {
+                font-size: 18px
+            }
+
+            .eyebrow {
+                font-size: 12px;
+                letter-spacing: 2px
+            }
+
+            h1 {
+                font-size: 38px
+            }
+
+            .contact a {
+                font-size: 22px
+            }
+        }
+
+        /* ========== МЕНЯЙТЕ ЦВЕТА ЗДЕСЬ ========== */
+        
+        /* Цвет шапки виджета */
+        #bpmsoftoccchat-container .bpmsoftoccchat-conversation-body-profile {
+            background: #b87937 !important;
+        }
+
+        /* Цвет фона всего чата */
+        div#bpmsoftoccchat-main-feed {
+            background-color: #f5f5f5 !important;
+        }
+
+        /* Цвет сообщений */
+        .bpmsoftoccchat-comment {
+            background: #ffffff !important;
+        }
+
+        /* Цвет кнопки открытия виджета */
+        .bpmsoftoccchat-widget-startbutton {
+            background: #b87937 !important;
+        }
+
+        /* Цвет кнопки отправки */
+        .bpmsoftoccchat-send-button {
+            background: #b87937 !important;
+        }
+
+        /* Цвет текста в сообщениях */
+        .bpmsoftoccchat-comment p {
+            color: #333333 !important;
+        }
+    </style>
+</head>
+<body>
+
+<main>
+        <section>
+            <p class="eyebrow">ЗАПРОС КОММЕРЧЕСКОГО ПРЕДЛОЖЕНИЯ</p>
+            <h1>Расскажите <span>о вашей задаче</span></h1>
+            <p class="intro">Для расчёта перевозки укажите маршрут и груз. Для подбора оборудования и запчастей —
+                модель, характеристики, артикул или техническое задание.</p>
+            <div class="contact"><small>Телефон</small><a href="tel:+79627367491">+7 962 736-74-91</a></div>
+            <div class="contact"><small>Почта</small><a href="mailto:atp@atp14.com">atp@atp14.com</a></div>
+        </section>
+        <section class="panel">
+            <form id="request">
+                <div class="group"><label class="field" for="topic">Тема запроса</label><select id="topic" name="topic">
+                        <option>Перевозка груза</option>
+                        <option>Техника и оборудование</option>
+                        <option>Запасные части</option>
+                        <option>Масла и материалы</option>
+                        <option>Другое</option>
+                    </select>
+                </div>
+                <div class="group"><label class="field" for="person">Контактное лицо *</label><input id="person"
+                        name="person" placeholder="Ваше имя" autocomplete="name" required></div>
+                <div class="group"><label class="field" for="contact">Телефон или почта *</label><input id="contact"
+                        name="contact" placeholder="Как с вами связаться" required></div>
+                <div class="group"><label class="field" for="details">Что необходимо?</label><textarea id="details"
+                        name="details"
+                        placeholder="Маршрут и груз, артикул или модель техники, требуемое количество"></textarea></div>
+                <label class="consent"><input type="checkbox" required><span>Согласен(на) на обработку персональных
+                        данных в соответствии с <a href="#policy" id="policyLink">политикой обработки
+                            данных</a>.</span></label><button type="submit">Отправить запрос &nbsp; ↗</button>
+                <p class="note">Цены, сроки и наличие уточняются при подготовке предложения.</p>
+                <p id="status" role="status" hidden></p>
+            </form>
+        </section>
+    </main>
+    <dialog id="policy">
+        <h2>Политика обработки данных</h2>
+        <p>Демонстрационная страница. Перед публикацией необходимо разместить действующую политику обработки
+            персональных данных организации.</p>
+        <form method="dialog"><button>Закрыть</button></form>
+    </dialog>
+
+    <!-- Контейнер виджета -->
+    <div id="bpmsoftocc-chat"></div>
+
+    <script> 
+        window.bpmsoftoccconfig = {};
+        window.bpmsoftoccconfig.channelId = '40e6a9e2-9e42-4039-b3a7-c0f36a2d6c17';
+        window.bpmsoftoccconfig.connectorUrl = 'https://bpmsoft-oc-connector1.cloudbpm.ru';
+    </script>
+    
+    <script src="https://bpmsoft-oc-widget1.cloudbpm.ru/3.2/widget.js" async></script>
+    <script src="https://bpmsoft-oc-widget1.cloudbpm.ru/3.2/chunk-vendors.js" async></script>
+
+</body>
+</html>
