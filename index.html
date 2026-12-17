@@ -217,10 +217,19 @@
 
 <body>
     <main class="container">
-        <form class="land-form" onSubmit="createObject(); return false">
+<form class="land-form" onSubmit="createObject(); return false">
             <button class="close" type="button" aria-label="Закрыть"
                 onclick="this.closest('form').hidden=true">×</button>
             <h1>Оставьте обращение</h1>
+            <div class="fields">
+                <div class="field"><input id="Name" type="text" placeholder=" " required><label
+                        for="Name"><span>*</span> ФИО физ. лица</label></div>
+                <div class="field"><input id="Account" type="text" placeholder=" "><label for="Account">Наименование юр.
+                        лица</label></div>
+                <div class="field"><input id="Phone" type="tel" placeholder=" " required><label
+                        for="Phone"><span>*</span> Номер телефона</label></div>
+                <div class="field"><input id="Email" type="email" placeholder=" " required><label
+                        for="Email"><span>*</span> Email</label></div>
                 <div class="field select-field"><select id="ProductName" required>
                         <option value="" disabled selected hidden></option>
                         <optgroup label="Клиентам — Здоровье">
@@ -255,8 +264,10 @@
                             <option value="Лечение критических заболеваний сотрудников">Лечение критических заболеваний
                                 сотрудников</option>
                         </optgroup>
-                    </select><label for="ProductName"><span>*</span> Продукт</label>
-                </div>
+                    </select><label for="ProductName"><span>*</span> Продукт</label></div>
+                <div class="field"><textarea id="Message" placeholder=" " required></textarea><label
+                        for="Message"><span>*</span> Сообщение</label></div>
+            </div>
             <!-- Скрытые поля сохранены для совместимости с исходной конфигурацией отправки. -->
             <div hidden>
                 <input id="ReceiptMethodName" value="">
